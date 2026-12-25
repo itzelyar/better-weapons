@@ -34,7 +34,7 @@ The netherite knife is made in a smithing table.
 
 ## Tridents
 
-Left-click stabs like a spear: it reaches 4.5 blocks and goes through all enemies in a line. No blind spot, so it also hits enemies right in front of you. Throwing is the same as always.
+Left-click does 8 damage and stabs like a spear: it reaches 4.5 blocks and goes through all enemies in a line. No blind spot, so it also hits enemies right in front of you. Throwing is the same as always.
 
 Change the numbers in `config/betterweapons-common.toml`.
 
