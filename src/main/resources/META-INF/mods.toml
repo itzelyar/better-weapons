@@ -7,8 +7,7 @@ modId="betterweapons"
 version="1.0.0"
 displayName="Better Weapons"
 authors="itzelyar"
-description='''Find ten Magic Stones, craft ten rings, and put them together in an anvil.
-Every ring has its own power. Hold Ctrl and scroll to choose one, left-click throws the rings.'''
+description='''Seven new shields, knives that do double damage from behind, and tridents that stab like a spear without a blind spot.'''
 
 [[dependencies.betterweapons]]
     modId="forge"

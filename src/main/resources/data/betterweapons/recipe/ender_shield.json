@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "OPO",
+    "PSP",
+    "OPO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "P": "minecraft:ender_pearl",
+    "S": "betterweapons:iron_shield"
+  },
+  "result": {
+    "id": "betterweapons:ender_shield"
+  }
+}

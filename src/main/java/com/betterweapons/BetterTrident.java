@@ -1,0 +1,42 @@
+package com.betterweapons;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.SwingAnimationType;
+import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.component.AttackRange;
+import net.minecraft.world.item.component.PiercingWeapon;
+import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraftforge.event.GatherComponentsEvent;
+
+import java.util.Optional;
+
+/**
+ * Left-click with a trident is a stab, the same as with a spear: it reaches far and goes through everybody in one line.
+ * A spear can't hit enemies that are closer than 2 blocks. The trident can. Throwing it doesn't change.
+ */
+final class BetterTrident {
+    private BetterTrident() {}
+
+    /** A normal hit reaches 3 blocks, a spear 4.5. */
+    private static final float REACH = 4.5F, CREATIVE_REACH = 6.5F;
+
+    static void register() {
+        GatherComponentsEvent.Item.BUS.addListener(BetterTrident::onComponents);
+    }
+
+    private static void onComponents(GatherComponentsEvent.Item event) {
+        if (!(event.getOwner() instanceof TridentItem)) return;
+        event.register(DataComponents.ATTACK_RANGE, new AttackRange(0.0F, REACH, 0.0F, CREATIVE_REACH, 0.125F, 0.5F)); // the first 0 = no blind spot
+        event.register(DataComponents.PIERCING_WEAPON, new PiercingWeapon(true, false, sound("item.spear.attack"), sound("item.spear.hit")));
+        event.register(DataComponents.SWING_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 18));
+        event.register(DataComponents.MINIMUM_ATTACK_CHARGE, 1.0F);
+    }
+
+    private static Optional<Holder<SoundEvent>> sound(String name) {
+        return BuiltInRegistries.SOUND_EVENT.get(Identifier.withDefaultNamespace(name)).map(holder -> holder);
+    }
+}
