@@ -8,6 +8,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
@@ -36,7 +37,9 @@ final class ShieldPowers {
         switch (shield.kind) {
             case IRON -> {
                 if (!(direct instanceof LivingEntity enemy)) return;
-                enemy.knockback(Config.IRON_PUSH.get(), blocker.getX() - enemy.getX(), blocker.getZ() - enemy.getZ());
+                double push = Config.IRON_PUSH.get() * (1.0 - enemy.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+                Vec3 way = enemy.position().subtract(blocker.position()).multiply(1.0, 0.0, 1.0).normalize();
+                enemy.setDeltaMovement(way.x * push, 0.35 * Math.min(1.0, push), way.z * push);
                 enemy.hurtMarked = true;
                 puff(level, enemy);
             }
