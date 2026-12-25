@@ -21,5 +21,9 @@ public final class Config {
             .comment("Ender shield: damage of the arrows it sends back. 1.0 = the same as before")
             .defineInRange("enderShieldArrowDamage", 1.5, 0.0, 100.0);
 
+    public static final ForgeConfigSpec.DoubleValue AXE_CHANCE = B
+            .comment("Diamond and netherite shield: chance that an axe doesn't turn them off. 0.1 = 10%")
+            .defineInRange("strongShieldChance", 0.1, 0.0, 1.0);
+
     public static final ForgeConfigSpec SPEC = B.build();
 }

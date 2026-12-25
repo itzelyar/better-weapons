@@ -18,7 +18,7 @@
   "tooltip.betterweapons.shield.copper": "Lightning can't hurt you while you block",
   "tooltip.betterweapons.shield.golden": "Ready again after 1 second when an axe hits it",
   "tooltip.betterweapons.shield.iron": "Pushes enemies back",
-  "tooltip.betterweapons.shield.diamond": "An axe can't turn it off",
+  "tooltip.betterweapons.shield.diamond": "10% chance that an axe can't turn it off",
   "tooltip.betterweapons.shield.netherite": "Blocks fire and lava",
   "tooltip.betterweapons.shield.spike": "Hurts whoever hits it",
   "tooltip.betterweapons.shield.ender": "Sends arrows back to the shooter"

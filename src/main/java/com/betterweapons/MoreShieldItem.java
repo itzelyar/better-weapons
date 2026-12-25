@@ -41,9 +41,20 @@ public class MoreShieldItem extends ShieldItem {
                         Optional.of(SoundEvents.SHIELD_BREAK)));
     }
 
+    /** Only for this one hit: an axe can't turn the shield off. ShieldPowers calls makeNormal in the same tick. */
+    static void makeStrong(ItemStack stack) {
+        BlocksAttacks now = stack.get(DataComponents.BLOCKS_ATTACKS);
+        if (now != null) stack.set(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(now.blockDelaySeconds(), 0.0F, now.damageReductions(), now.itemDamage(), now.bypassedBy(), now.blockSound(), now.disableSound()));
+    }
+
+    static void makeNormal(ItemStack stack) {
+        BlocksAttacks normal = stack.getItem().components().get(DataComponents.BLOCKS_ATTACKS);
+        if (normal != null) stack.set(DataComponents.BLOCKS_ATTACKS, normal);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable("tooltip.betterweapons.shield." + this.kind.id()).withStyle(s -> s.withColor(0x7FD4FF)));
-        if (this.kind == ShieldKind.NETHERITE) tooltip.accept(Component.translatable("tooltip.betterweapons.shield.diamond").withStyle(s -> s.withColor(0x7FD4FF)));
+        if (this.kind != ShieldKind.DIAMOND) tooltip.accept(Component.translatable("tooltip.betterweapons.shield." + this.kind.id()).withStyle(s -> s.withColor(0x7FD4FF)));
+        if (this.kind.isStrong()) tooltip.accept(Component.translatable("tooltip.betterweapons.shield.strong", Math.round(Config.AXE_CHANCE.get() * 100.0)).withStyle(s -> s.withColor(0x7FD4FF)));
     }
 }

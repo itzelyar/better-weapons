@@ -6,6 +6,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -15,9 +17,12 @@ import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -25,7 +30,14 @@ import java.util.function.Predicate;
 final class ShieldPowers {
     private ShieldPowers() {}
 
+    /** Shields that an axe can't turn off in this tick. */
+    private static final List<ItemStack> STRONG = new ArrayList<>();
+
     static void register() {
+        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> {
+            STRONG.forEach(MoreShieldItem::makeNormal);
+            STRONG.clear();
+        });
         ShieldBlockEvent.BUS.addListener((Consumer<ShieldBlockEvent>) ShieldPowers::onBlock);
         LivingAttackEvent.BUS.addListener((Predicate<LivingAttackEvent>) ShieldPowers::onAttack);
     }
@@ -34,6 +46,14 @@ final class ShieldPowers {
         LivingEntity blocker = event.getEntity();
         if (!(blocker.level() instanceof ServerLevel level) || !(event.getBlockedWith().getItem() instanceof MoreShieldItem shield) || event.getBlockedDamage() <= 0.0F) return;
         Entity direct = event.getDamageSource().getDirectEntity();
+        if (shield.kind.isStrong() && direct instanceof LivingEntity enemy && enemy.getSecondsToDisableBlocking() > 0.0F && level.getRandom().nextDouble() < Config.AXE_CHANCE.get()) {
+            ItemStack stack = event.getBlockedWith();
+            MoreShieldItem.makeStrong(stack);
+            STRONG.add(stack);
+            Vec3 c = blocker.getEyePosition().add(blocker.getLookAngle());
+            level.sendParticles(ParticleTypes.CRIT, c.x, c.y - 0.4, c.z, 15, 0.2, 0.2, 0.2, 0.3);
+            level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.4F, 1.8F);
+        }
         switch (shield.kind) {
             case IRON -> {
                 if (!(direct instanceof LivingEntity enemy)) return;
@@ -99,6 +119,7 @@ final class ShieldPowers {
             level.playSound(null, blocker.getX(), blocker.getY(), blocker.getZ(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 0.6F, 1.2F);
         }
         blocker.clearFire();
+        if (shield.kind == ShieldKind.COPPER) blocker.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160)); // the lightning also makes fire around him
         return true;
     }
 }
