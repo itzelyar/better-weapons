@@ -1,0 +1,22 @@
+name: Peek
+on:
+  push:
+    branches: [peek]
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '9.5.0'}
+      - run: gradle build
+      - run: |
+          J=$(find ~/.gradle . -name "*.jar" -size +5M | while read f; do unzip -l "$f" 2>/dev/null | grep -q "net/minecraft/world/item/ShieldItem.class" && echo "$f"; done | head -1)
+          echo "=== START"
+          javap -p -cp "$J" net.minecraft.core.registries.BuiltInRegistries | grep -i component
+          javap -p -cp "$J" 'net.minecraft.core.component.DataComponentInitializers$Initializer' 'net.minecraft.core.component.DataComponentInitializers$InitializerEntry' 'net.minecraft.core.component.DataComponentInitializers$PendingComponentBuilders'
+          javap -p -c -cp "$J" net.minecraft.core.component.DataComponentInitializers | grep -vE ": (dup|pop|nop|aload|astore)"
+          for k in net.minecraft.world.item.Item net.minecraft.world.item.ItemStack net.minecraft.core.registries.BuiltInRegistries; do echo "== $k"; javap -p -c -cp "$J" $k | grep -B25 "DataComponentInitializers\|omponents:()" | grep -E "^  [a-z]|Method|Field" | head -60; done
+          echo "=== END"
