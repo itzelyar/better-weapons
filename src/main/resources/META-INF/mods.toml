@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[65,)"
+license="MIT"
+
+[[mods]]
+modId="betterweapons"
+version="1.0.0"
+displayName="Better Weapons"
+authors="itzelyar"
+description='''Seven new shields, knives that do double damage from behind, and tridents that stab like a spear without a blind spot.'''
+
+[[dependencies.betterweapons]]
+    modId="forge"
+    mandatory=true
+    versionRange="[65,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.betterweapons]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.2,26.3)"
+    ordering="NONE"
+    side="BOTH"
