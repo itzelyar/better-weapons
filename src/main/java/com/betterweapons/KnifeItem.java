@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 
 /** A knife: fast, but you have to be very close. A hit from behind does double damage. */
 public class KnifeItem extends Item {
-    public static final float SPEED = 2.3F, RANGE = 1.5F;
+    public static final float SPEED = 2.3F, RANGE = 2.5F;
 
     public KnifeItem(KnifeKind kind, Item.Properties properties) {
         super(properties(kind, properties));

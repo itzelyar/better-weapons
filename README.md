@@ -24,7 +24,7 @@ M M M
 
 ## Knives
 
-Material on top of a stick. Attack speed 2.3, range 1.5 blocks, **double damage from behind**.
+Material on top of a stick. Attack speed 2.3, range 2.5 blocks, **double damage from behind**.
 
 | Wooden | Stone | Copper | Iron | Golden | Diamond | Netherite |
 |---|---|---|---|---|---|---|
